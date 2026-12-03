@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ECKA FANDUB</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b0b10;color:white;font-family:Arial,sans-serif}
+header{padding:20px 6%;display:flex;justify-content:space-between;border-bottom:1px solid #292932}
+.logo{font-size:25px;font-weight:bold;color:#ff3545}
+.logo span{color:white}
+nav a{color:white;text-decoration:none}
+.hero{padding:65px 7%;background:linear-gradient(120deg,#390b17,#12121c)}
+h1{font-size:42px;margin:0}
+.hero p{color:#ccc;line-height:1.6}
+.search{width:100%;max-width:500px;padding:16px;border-radius:12px;background:#20202a;color:white;border:1px solid #555;font-size:16px}
+main{padding:30px 6%}
+.filters{display:flex;gap:9px;flex-wrap:wrap}
+button{padding:11px 17px;border:0;border-radius:20px;background:#252530;color:white;cursor:pointer}
+button.active{background:#e52d42}
+#catalog{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:25px}
+.card{background:#191921;border-radius:12px;padding:15px}
+.card h3{margin:5px 0}
+.card p{color:#aaa;font-size:13px}
+.empty{grid-column:1/-1;background:#191921;padding:35px;text-align:center;border-radius:12px;color:#aaa}
+footer{text-align:center;padding:30px;color:#777}
+@media(min-width:700px){#catalog{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">ECKA <span>FANDUB</span></div>
+<nav><a href="#catalog">Katalog</a></nav>
+</header>
+<section class="hero">
+<h1>ANIME OLAMI</h1>
+<p>Sevimli animelaringizni o‘zbek tilida kashf eting!</p>
+<input class="search" id="search" placeholder="Anime qidirish...">
+</section>
+<main>
+<h2>Anime katalogi</h2>
+<div class="filters">
+<button class="active" data-filter="all">Barchasi</button>
+<button data-filter="action">Jangari</button>
+<button data-filter="fantasy">Fantastika</button>
+<button data-filter="romance">Romantika</button>
+</div>
+<div id="catalog"></div>
+</main>
+<footer>ECKA FANDUB © 2026<br>YOUR ANIME WORLD</footer>
+<script>
+const anime=[];
+let category="all";
+const catalog=document.getElementById("catalog");
+const search=document.getElementById("search");
+function render(){
+ const q=search.value.toLowerCase();
+ const items=anime.filter(a=>
+ (category==="all"||a.category===category)&&
+ a.title.toLowerCase().includes(q)
+ );
+ catalog.innerHTML=items.length?items.map(a=>
+ `<div class="card"><h3>${a.title}</h3><p>${a.genre}</p></div>`
+ ).join(""):'<div class="empty">Hozircha anime qo‘shilmagan.<br>Yangi animelar tez orada!</div>';
+}
+search.addEventListener("input",render);
+document.querySelectorAll("[data-filter]").forEach(b=>{
+ b.addEventListener("click",()=>{
+ document.querySelector(".active").classList.remove("active");
+ b.classList.add("active");
+ category=b.dataset.filter;
+ render();
+ });
+});
+render();
+</script>
+</body>
+</html>
